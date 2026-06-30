@@ -1,5 +1,5 @@
 baseURL = 'https://example.com/'
-languageCode = 'ko-kr'
+locale = 'ko-KR'
 title = '임재범 아저씨 아카이브'
 enableRobotsTXT = true
 disableKinds = ['taxonomy', 'term']
