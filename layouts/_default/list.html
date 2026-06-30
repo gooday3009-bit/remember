@@ -1,0 +1,29 @@
+{{ define "main" }}
+  <section class="page-hero">
+    <div class="container">
+      <p class="kicker">Index</p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-list">
+      {{ .Content }}
+      {{ if .Pages }}
+        <div class="list-stack">
+          {{ range .Pages.ByDate.Reverse }}
+            <article class="list-item">
+              <div>
+                <p class="record-type">{{ .Params.typeLabel | default "기록" }}</p>
+                <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                <p>{{ .Summary }}</p>
+              </div>
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+            </article>
+          {{ end }}
+        </div>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
